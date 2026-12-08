@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>About Me</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080808;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .profile {
+      width: 100%;
+      max-width: 430px;
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 22px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 0 40px #222;
+      animation: appear 1s ease;
+    }
+
+    .avatar {
+      width: 105px;
+      height: 105px;
+      background: linear-gradient(135deg, #555, #111);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    h1 { font-size: 30px; margin-bottom: 8px; }
+    .subtitle { color: #888; margin-bottom: 28px; }
+    .info { text-align: left; }
+
+    .item {
+      background: #202020;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .item:hover, .socials a:hover {
+      background: #303030;
+      transform: translateY(-3px);
+    }
+
+    .label {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .value { font-size: 16px; }
+
+    .socials { margin-top: 25px; text-align: left; }
+    .socials h2 { font-size: 18px; margin-bottom: 15px; }
+
+    .socials a {
+      display: block;
+      text-decoration: none;
+      color: white;
+      background: #202020;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    footer { color: #666; margin-top: 25px; font-size: 12px; }
+
+    .music-player {
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px solid #333;
+      border-radius: 14px;
+      background: #202020;
+      text-align: left;
+    }
+    .music-player .track-title {
+      color: #aaa;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .music-player audio {
+      display: block;
+      width: 100%;
+      height: 40px;
+    }
+    .music-player .player-status {
+      color: #888;
+      font-size: 12px;
+      margin-top: 10px;
+      min-height: 14px;
+    }
+    .music-player .player-status.error { color: #e06c6c; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 400px) {
+      .profile { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile">
+    <div class="avatar" aria-hidden="true">👤</div>
+
+    <h1>??????</h1>
+    <p class="subtitle">Welcome to my personal page</p>
+
+    <section class="info" aria-label="About me">
+      <div class="item">
+        <div class="label">NAME</div>
+        <div class="value">??????</div>
+      </div>
+
+      <div class="item">
+        <div class="label">AGE</div>
+        <div class="value">15</div>
+      </div>
+
+      <div class="item">
+        <div class="label">COUNTRY</div>
+        <div class="value">Russia 🇷🇺</div>
+      </div>
+
+      <div class="item">
+        <div class="label">CITY</div>
+        <div class="value">Irkutsk</div>
+      </div>
+
+      <div class="item">
+        <div class="label">FAVORITE SONGS 🎵</div>
+        <div class="value">
+          Слёзы Сатоши<br>
+          Королевский XVII
+        </div>
+      </div>
+    </section>
+
+    <section class="socials" aria-label="Social media">
+      <h2>SOCIAL MEDIA</h2>
+
+      <a href="https://t.me/narkudofficial" target="_blank" rel="noopener noreferrer">
+        ✈ Telegram — @narkudofficial
+      </a>
+
+      <a href="https://www.tiktok.com/@hooezb" target="_blank" rel="noopener noreferrer">
+        ♪ TikTok — @hooezb
+      </a>
+    </section>
+
+    <section class="music-player" aria-label="Музыкальный плеер">
+      <div class="track-title">♫ Сейчас играет — Waw.com</div>
+      <audio id="backgroundMusic" controls loop preload="auto" playsinline>
+        <source src="Waw_com.m4a" type="audio/mp4">
+        <source src="Waw_com.m4a" type="audio/x-m4a">
+        <source src="Waw_com.m4a" type="audio/aac">
+        Ваш браузер не поддерживает воспроизведение аудио.
+      </audio>
+      <div class="player-status" id="playerStatus" aria-live="polite"></div>
+    </section>
+
+    <footer>© 2026 | Personal Website</footer>
+  </main>
+
+  <script>
+    const music = document.getElementById('backgroundMusic');
+    const statusEl = document.getElementById('playerStatus');
+    music.volume = 0.5;
+
+    let started = false;
+
+    function setStatus(text, isError) {
+      statusEl.textContent = text || '';
+      statusEl.classList.toggle('error', !!isError);
+    }
+
+    function onSourceError() {
+      setStatus('Не удалось загрузить трек. Убедись, что файл Waw_com.m4a лежит рядом с этим HTML-файлом.', true);
+    }
+    const sources = music.querySelectorAll('source');
+    sources[sources.length - 1].addEventListener('error', onSourceError);
+    music.addEventListener('error', onSourceError);
+
+    function removeUnlockListeners() {
+      ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (evt) {
+        document.removeEventListener(evt, unlockAndPlay, true);
+      });
+    }
+
+    function tryPlay() {
+      const p = music.play();
+      if (p && typeof p.then === 'function') {
+        return p.then(function () {
+          started = true;
+          setStatus('');
+          removeUnlockListeners();
+        }).catch(function () {
+          if (!started) setStatus('Нажми в любом месте страницы, чтобы включить музыку 🎵');
+        });
+      }
+    }
+
+    function unlockAndPlay() {
+      if (!started) tryPlay();
+    }
+
+    ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, unlockAndPlay, true);
+    });
+
+    if (music.readyState >= 2) {
+      tryPlay();
+    } else {
+      music.addEventListener('canplay', function onCanPlay() {
+        music.removeEventListener('canplay', onCanPlay);
+        tryPlay();
+      });
+      music.load();
+    }
+  </script>
+</body>
+</html>
